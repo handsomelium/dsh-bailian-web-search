@@ -1,0 +1,25 @@
+# Runtime data and local machine state — never commit these
+events.log
+state.json
+node-path.txt
+backup/
+node_modules/
+dist/
+usage-dashboard*.png
+
+# Secrets and local environment files
+.env
+.env.*
+*.key
+*.pem
+.credentials.yaml
+credentials.json
+secrets/
+
+# Temp / editor clutter
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+__pycache__/
