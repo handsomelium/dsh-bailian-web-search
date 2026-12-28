@@ -2,7 +2,7 @@
 
 **百炼 Token Plan（团队版 / 个人版）与 DeepSeek 官方 API 双线路 · DSH Desktop 插件 · Windows 便携安装包**
 
-版本：**v1.1.0**　｜　更新日期：**2026-12-23**　｜　适用平台：**Windows 上的 DeepSeek Harness（DSH）Desktop**
+版本：**v1.2.0**　｜　更新日期：**2026-12-24**　｜　适用平台：**Windows 上的 DeepSeek Harness（DSH）Desktop**
 
 仓库地址：<https://github.com/handsomelium/dsh-bailian-web-search>
 
@@ -14,12 +14,12 @@
 
 | 文件 | 大小 | SHA-256 |
 |---|---:|---|
-| [`bailian-web-search-portable-1.1.0.zip`](./bailian-web-search-portable-1.1.0.zip) | 54,330 字节 | `9d6a40fb3e8397f1e3bb24381bb8f741652cf3f41b94fe1d20fa28c907bf5567` |
+| [`bailian-web-search-portable-1.2.0.zip`](./bailian-web-search-portable-1.2.0.zip) | 56,047 字节 | `f8602cc5e477b710a869b086c86555d03e26c70383a9db9da31ecb9e58529b34` |
 
 同时提供 [`SHA256SUMS.txt`](./SHA256SUMS.txt)。PowerShell 校验方法：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\bailian-web-search-portable-1.1.0.zip
+Get-FileHash -Algorithm SHA256 .\bailian-web-search-portable-1.2.0.zip
 ```
 
 便携包**不包含**真实 API Key、运行日志、统计状态、本机备份或截图，只有程序、DSH 插件、测试、安装/卸载脚本和说明。
@@ -33,6 +33,7 @@ Get-FileHash -Algorithm SHA256 .\bailian-web-search-portable-1.1.0.zip
 这是给 DeepSeek Harness（DSH）桌面版使用的本地搜索网关与界面插件：
 
 - **Dock 只保留一个联网搜索开关和一个 `ⓘ` 详情图标**；累计搜索次数、Token 等数字不再直接显示在底部，只在点击图标后的弹窗中查看。
+- **空白「新会话」主页立即显示（v1.2.0）**：打开全新会话、还没发送任何消息时，输入卡片下方就能看到开关和 `ⓘ`，不需要先聊一轮；进入对话后由原有底部 Dock 接管，不会出现两份控件。
 - **一个开关控制两条原生搜索线路**：
   - 百炼 Token Plan：百炼 Responses API 的原生 `web_search`；
   - DeepSeek 官方 API：DeepSeek Responses API 的原生 `deepseek_web_search`。
@@ -64,7 +65,7 @@ Get-FileHash -Algorithm SHA256 .\bailian-web-search-portable-1.1.0.zip
 ```powershell
 git clone https://github.com/handsomelium/dsh-bailian-web-search.git
 cd .\dsh-bailian-web-search
-Expand-Archive -LiteralPath .\bailian-web-search-portable-1.1.0.zip -DestinationPath .\portable
+Expand-Archive -LiteralPath .\bailian-web-search-portable-1.2.0.zip -DestinationPath .\portable
 cd .\portable\bailian-web-search-portable
 ```
 
@@ -99,7 +100,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 ### 第四步：完全重启 DSH Desktop
 
-首次安装或升级 Provider/插件后，请**完全退出并重新打开 DSH Desktop**，而不仅是刷新页面。加载成功后对话底部出现 `联网搜索` 开关与 `ⓘ` 图标。
+首次安装或升级 Provider/插件后，请**完全退出并重新打开 DSH Desktop**，而不仅是刷新页面。加载 v1.2.0 后，点击「新会话」即可在空白主页的输入卡片下方看到 `联网搜索` 开关与 `ⓘ` 图标；已有对话中也会在底部 Dock 显示同样一组控件。
 
 ### 第五步：检查运行状态
 
@@ -206,6 +207,13 @@ bailian-tpp-personal:
 
 ## 7. 界面与用量口径
 
+### 新会话主页即时显示（v1.2.0）
+
+- DSH 原生只在 `conversation.composer.dock` 槽位的 `composer` 状态下渲染 Dock；全新空白会话使用的是 `conversation.hero.frame` 的 hero 布局，因此 v1.1.0 的控件要等第一轮对话后才出现。
+- v1.2.0 新增一个仅在 hero 主页激活的只增层：它先原样渲染原有 `children`（不修改输入框或其他插件），再把同一个 `SearchWidget` 通过 Portal 挂到原生 `[data-composer-dock]` 容器下方。外观与普通对话底部 Dock 一致，仍然只有「开关 + ⓘ」，没有累计用量文字。
+- 离开 hero 进入对话后，该层自动退出，只保留原有 `conversation.composer.dock` 的注册，不会重复渲染。
+- 本机实测：在无消息的空白新会话中只看到一组控件，能在主页上直接切换 ON/OFF，并能打开、关闭完整的「联网搜索用量」弹窗；未自动发送消息或产生额外模型费用。
+
 ### 底部 Dock
 
 - `🌐 联网搜索 · 已开启 / 已关闭 / 检查中 / 代理未启动`：点击切换全局开关。
@@ -238,9 +246,9 @@ bailian-tpp-personal:
 1. **旧电脑**不需要复制安装目录或日志；直接把本仓库的便携 zip 带到新电脑即可。
 2. **新电脑**先安装 DSH Desktop 并启动一次，确认 `%USERPROFILE%\.dsh\profiles\desktop\` 已生成。
 3. 安装 Node.js 18+，例如 Node 24；在终端确认 `node --version` 可用。若未加入 PATH，安装时加 `-NodeExe "完整路径"`。
-4. 解压 `bailian-web-search-portable-1.1.0.zip`，核对 SHA-256，运行 `install.ps1`。它会根据新电脑的实际用户目录、DSH profile 和 Node 路径部署，不依赖旧电脑的 `C:\Users\...` 路径。
+4. 解压 `bailian-web-search-portable-1.2.0.zip`，核对 SHA-256，运行 `install.ps1`。它会根据新电脑的实际用户目录、DSH profile 和 Node 路径部署，不依赖旧电脑的 `C:\Users\...` 路径。
 5. 完全重启 DSH Desktop，配置新电脑自己的 `BAILIAN_TPP_API_KEY` / `DEEPSEEK_API_KEY`。
-6. 打开一次对话确认底部有开关和 `ⓘ`，并检查状态接口与自启任务。
+6. 点击「新会话」确认空白主页的输入卡片下方立即出现开关和 `ⓘ`（进入对话后底部 Dock 也会显示），并检查状态接口与自启任务。
 
 ### 8.2 哪些东西会/不会迁移
 
@@ -315,6 +323,7 @@ node .\tests\provision.test.cjs
 | 切了模型但线路没变 | 核对模型选择器当前 Provider；默认仍是 `bailian-tpp/...`，官方线路必须选到 `deepseek-api/deepseek-flash` |
 | 官方线路在模型选择器看不到 | 完全重启 DSH；检查 profile YAML 中 `deepseek-api` 是否在 `llm-pi-ai.config.providers` 下，缩进是否正确 |
 | 更新插件后 Dock 还是旧样式 | 确认已同步到 profile 的 `node_modules\dsh-bailian-search-toggle\` 并重新加载/重启 DSH；重跑 `install.ps1` 可同步 |
+| 新会话空白页看不到控件，聊过一轮才出现 | 这是 v1.1.0 的限制，v1.2.0 已修复。核对安装目录和 profile 副本的 `plugin/package.json` 版本为 `1.2.0`，重跑新版 `install.ps1` 并完全重启 DSH |
 | 开启后模型没搜索 | 正常：注入只是提供工具，模型可自行决定不调用。需要最新信息时可在提问中明确要求查证 |
 | 关闭后仍能抓网页 | DSH 自带 `web_fetch` 不受本插件控制；本插件只关闭其注入的模型原生搜索 |
 | 升级或移动目录后自启失效 | 重新运行安装目录的 `install.ps1`，更新任务与 Node 路径 |
@@ -362,11 +371,11 @@ bailian-web-search-portable/
     ├── start-proxy.vbs         # 可迁移的隐藏启动器
     ├── lib/provision.cjs       # 幂等 profile 配置器/CLI
     ├── plugin/
-    │   ├── package.json        # DSH 插件元数据（v1.1.0）
+    │   ├── package.json        # DSH 插件元数据（v1.2.0）
     │   ├── cordis.patch.yml    # 插入 DSH bundle
     │   └── lib/
     │       ├── index.js        # 宿主端入口
-    │       └── client.js       # React 客户端：开关、ⓘ 图标、用量弹窗
+    │       └── client.js       # React 客户端：开关、ⓘ 图标、用量弹窗、新会话主页桥接层
     └── tests/
         ├── relay.test.cjs      # 网关 14 项测试
         └── provision.test.cjs  # 配置器 8 项测试
@@ -379,6 +388,7 @@ bailian-web-search-portable/
 - `server.js` 的路由表固定声明两条上游；`appendSearchTool(route, body, enabled)` 是纯函数，关闭时绝不改请求体，开启时按线路与冲突规则追加工具。
 - `makeSseObserver(route)` 逐块观察流式 SSE，并从最终响应 usage 归一化输入、输出、缓存、推理与搜索计数；支持非流式 JSON。
 - `summarizeReport()` 可从内存/日志文本聚合，按线路、`route/model` 分组，同时兼容 v1.0 没有 `route` 字段的旧日志。
+- `client.js` 注册 `conversation.composer.dock` 作为普通对话的 Dock，并注册仅 hero 状态激活的 `conversation.hero.frame` 桥接层；后者仅做定位与 Portal，不替换输入框或原生布局组件。
 - 网关只监听本地，控制 API 校验 Origin，只允许 DSH 渲染器或本机回环页面。
 - `lib/provision.cjs` 解析并保留无关 YAML 内容，只增补目标 Provider；备份后原子写入。`start-proxy.vbs` 从自身所在目录解析脚本路径、从 `node-path.txt` 读取 Node 路径，不写死用户目录。
 
@@ -391,6 +401,7 @@ bailian-web-search-portable/
 - 百炼 **团队版** `deepseek-v4.1-flash-1214` 经网关真实返回，并实际触发原生 `web_search`；用量与搜索计数写入报告。
 - 真实 DSH 请求下切换 ON/OFF 后，`events.log` 中 `injected` / `injectedTool` 相应变化；关闭后不注入。
 - Dock 只显示开关和 `ⓘ`；点击后用量弹窗、线路卡片、模型与最近请求展示正常。
+- v1.2.0 空白「新会话」主页即时显示：无消息时仅存在一组开关和 `ⓘ`；主页上切换 ON/OFF 成功、ⓘ 可打开完整弹窗、`Esc` 可关闭；测试后恢复原开关状态。原有对话底部 Dock 继续可用。
 - 网关单元测试 14/14、配置器单元测试 8/8 通过；便携 zip 在隔离的伪 profile 上执行过安装两次（第二次幂等）及卸载恢复测试。
 - 登录自启任务在 Windows 上可启动网关；本地状态接口可用。
 

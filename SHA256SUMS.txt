@@ -1,1 +1,1 @@
-9d6a40fb3e8397f1e3bb24381bb8f741652cf3f41b94fe1d20fa28c907bf5567  bailian-web-search-portable-1.1.0.zip
+f8602cc5e477b710a869b086c86555d03e26c70383a9db9da31ecb9e58529b34  bailian-web-search-portable-1.2.0.zip
